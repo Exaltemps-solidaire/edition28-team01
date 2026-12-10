@@ -3,14 +3,23 @@ import { SORTIES_EXEMPLE, type Sortie } from "./sorties";
 const CLE_STOCKAGE = "phenix-sorties";
 const EVENEMENT_CHANGEMENT = "phenix-sorties-changed";
 
+let dernierBrut: string | null = null;
+let dernierSnapshot: Sortie[] = SORTIES_EXEMPLE;
+
 export function lireSorties(): Sortie[] {
   const brut = window.localStorage.getItem(CLE_STOCKAGE);
-  if (!brut) return SORTIES_EXEMPLE;
-  try {
-    return JSON.parse(brut) as Sortie[];
-  } catch {
-    return SORTIES_EXEMPLE;
+  if (brut === dernierBrut) return dernierSnapshot;
+  dernierBrut = brut;
+  if (!brut) {
+    dernierSnapshot = SORTIES_EXEMPLE;
+    return dernierSnapshot;
   }
+  try {
+    dernierSnapshot = JSON.parse(brut) as Sortie[];
+  } catch {
+    dernierSnapshot = SORTIES_EXEMPLE;
+  }
+  return dernierSnapshot;
 }
 
 export function enregistrerSorties(sorties: Sortie[]): void {

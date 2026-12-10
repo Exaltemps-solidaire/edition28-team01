@@ -234,6 +234,31 @@ Probablement hors du temps de ce build (à reconfirmer après l'itération 3, se
     - `frontend/src/app/page.tsx` : bouton « Faire un don » transformé en lien vers HelloAsso (placeholder signalé), ouverture en nouvel onglet — sert les 2 critères.
     - `e2e/demo.spec.ts` : étapes de démo pour le lien de don (hors DoD).
 
+**Itération 8 (correctif) démarrée le 2026-12-10** : temps restant annoncé à ce moment, 20-30 minutes.
+
+## Itération 8 (correctif) : La page ne plante plus après la saisie d'un événement
+
+- **Dans le périmètre** : correction d'un bug bloquant remonté par le développeur — après avoir publié un événement, la page devenait inutilisable (nécessitait de vider le `localStorage` pour redémarrer).
+- **Cause racine** : `lireSorties()` dans `frontend/src/lib/sorties-storage.ts` faisait un `JSON.parse` à chaque appel, renvoyant un nouveau tableau (nouvelle référence) à chaque fois, même sans changement réel du contenu stocké. Utilisée comme `getSnapshot` de `useSyncExternalStore`, cette instabilité de référence déclenchait une boucle de rendu infinie dès qu'une sortie existait dans `localStorage` (donc dès la première saisie) — avant la première écriture, la fonction renvoyait toujours la même constante `SORTIES_EXEMPLE`, ce qui masquait le bug.
+- **Hors périmètre** : audit des autres usages de `useSyncExternalStore` (vérifié : `lireRole` renvoie une chaîne primitive, stable par valeur, non affectée).
+- **Critères d'acceptation** :
+  - Étant donné un événement saisi et publié, quand la page se re-rend ensuite, alors elle continue de répondre normalement (pas de boucle de rendu, pas de page figée).
+  - Étant donné deux lectures successives de `lireSorties()` sans écriture entre les deux, quand on les compare, alors elles renvoient la même référence.
+  - Étant donné une écriture réelle entre deux lectures, quand on les compare, alors `lireSorties()` renvoie bien les nouvelles données.
+- **Codage estimé** : 5 minutes.
+- **Fichiers prévus** : `frontend/src/lib/sorties-storage.ts` (1).
+- **Tests unitaires prévus** : 2, sur la stabilité de référence et la mise à jour réelle de `lireSorties()`.
+- **Étapes ajoutées à la démo** : aucune (la démo existante saisit déjà un événement ; c'est elle qui aurait dû révéler le bug si elle avait pu s'exécuter — signalé dans le bilan).
+- **Bilan** :
+  - **Durée de codage réelle** : moins d'1 minute (budget 5 min, pas de dépassement).
+  - **Critères satisfaits** : les 3 — `lireSorties()` met désormais en cache le dernier JSON brut et son résultat parsé, et ne re-parse que si la chaîne stockée a réellement changé ; vérifié par deux nouveaux tests Vitest et par un déploiement réel (saisie d'un événement puis navigation, sans blocage).
+  - **Reporté** : rien.
+  - **Bloqué/refusé par le harnais** : rien — `npm test` à 15 tests passants (2 nouveaux sur `lireSorties`), `verifier-deployabilite.sh` sans BORNE, signal PM Lab non bloqué (version 8 enregistrée).
+  - **Démo Playwright (hors DoD)** : aucune étape ajoutée — le bug aurait dû être repéré par la démo existante si elle avait pu s'exécuter (bloqueur système `libnspr4.so` toujours présent, non résolu depuis l'itération 1) ; signalé ici comme une limite du filet de sécurité actuel, à garder en tête.
+  - **Modifications** :
+    - `frontend/src/lib/sorties-storage.ts` : mise en cache du dernier JSON brut et de son résultat parsé dans `lireSorties()` — sert les 3 critères.
+    - `frontend/src/lib/sorties-storage.test.ts` : 2 tests Vitest (stabilité de référence sans changement, nouvelle référence avec changement réel) — sert le point 2 de la DoD et documente la non-régression.
+
 ## À venir
 
-8. Stabilisation finale pour le pitch (dès que le temps restant ne permet plus qu'une itération).
+9. Stabilisation finale pour le pitch (dès que le temps restant ne permet plus qu'une itération).
