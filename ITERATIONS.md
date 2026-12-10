@@ -6,6 +6,8 @@
 
 **Itération 2 démarrée le 2026-12-10** : temps restant annoncé à ce moment, 50 minutes.
 
+**Itération 3 démarrée le 2026-12-10** : temps restant annoncé à ce moment, 40 minutes.
+
 - **Source du plan** : proposé par l'agent — aucun plan d'itérations de l'équipe trouvé dans la passation (pas de `cadrage/*iteration*`, pas de clé `iterations` dans `passation.json`).
 - **Temps restant annoncé** : 90 minutes (demandé le 2026-12-10, au début de la planification).
 - **Durée d'un tour de test PM Lab** : 10 minutes (valeur par défaut — le développeur ne la connaît pas).
@@ -109,12 +111,40 @@ Probablement hors du temps de ce build (à reconfirmer après l'itération 3, se
 - **Fichiers prévus** : page admin (formulaire + liste), logique d'ajout au planning partagé, garde d'accès par rôle, mise à jour de la page Accueil pour lire les données partagées (~5).
 - **Tests unitaires prévus** : 2 — validation du formulaire (champs requis), insertion de l'événement dans le planning (tri/position par date).
 - **Étapes ajoutées à la démo** : se connecter en trésorière, saisir un événement, revenir à l'Accueil, vérifier sa présence dans le planning.
-- **Bilan** : _à remplir en fin d'itération._
+- **Bilan** :
+  - **Durée de codage réelle** : 4 minutes (budget 10 min, pas de dépassement, pas d'alarme déclenchée).
+  - **Critères satisfaits** : les 3 — l'écran admin a ses deux onglets (Tableau de bord, Saisir un événement) accessibles ; le formulaire validé ajoute l'événement au planning partagé (localStorage) et une confirmation inline s'affiche, l'événement apparaît ensuite sur l'Accueil public ; un rôle non-admin (ou l'absence de rôle) qui accède à `/admin` est redirigé vers l'Accueil.
+  - **Reporté** : rien de nouveau — partage réseaux et édition/suppression d'un événement restent hors périmètre, comme prévu (itération 4 pour le partage réseaux).
+  - **Bloqué/refusé par le harnais** : rien — 9 tests Vitest passants (2 nouveaux sur `validerSortie`/`ajouterSortie`), `verifier-deployabilite.sh` sans BORNE, signal PM Lab non bloqué.
+  - **Démo Playwright (hors DoD)** : étapes ajoutées (saisie d'un événement, confirmation, retour à l'Accueil, changement de rôle) et vérifiées avec `--list` ; non exécutée en conditions réelles, même blocage système que les itérations précédentes (`libnspr4.so` manquante pour Chromium headless) — signalé, ne bloque pas la publication.
+  - **Choix technique notable** : le partage des sorties entre l'Accueil et l'Admin passe par `localStorage` (pas d'appel à `api/`, toujours pas nécessaire à ce stade) et `useSyncExternalStore` pour éviter les avertissements d'hydratation React sur un export statique — à documenter dans `adr.md` si le temps le permet.
+  - **Modifications** :
+    - `frontend/src/lib/sorties.ts` : type `EntreeFormulaireSortie`, `validerSortie`, `ajouterSortie` — sert les critères 2.
+    - `frontend/src/lib/sorties.test.ts` : 2 tests Vitest sur la validation et l'insertion triée — sert le point 2 de la DoD.
+    - `frontend/src/lib/sorties-storage.ts` : lecture/écriture des sorties en `localStorage`, événement de synchronisation pour le même onglet et les autres — sert le critère 2.
+    - `frontend/src/lib/personas.ts` : ajout de `estRoleAdmin` — sert le critère 3.
+    - `frontend/src/app/admin/page.tsx` (+ `page.module.css`) : deux onglets (tableau de bord, formulaire de saisie), confirmation inline, garde d'accès par rôle — sert les critères 1, 2 et 3.
+    - `frontend/src/app/page.tsx` : lecture des sorties partagées via `useSyncExternalStore` au lieu des données en dur figées au build — sert le critère 2.
+    - `e2e/demo.spec.ts` : étapes de démo pour la saisie d'un événement et sa publication (hors DoD).
 
 ---
 
-## À venir (à détailler au fil de l'eau, selon le temps restant après l'itération 3)
+## Itération 4 : Après validation, un post prêt à copier est généré pour les réseaux sociaux
 
-4. Partage réseaux : après validation d'un événement, un post prêt à copier (texte + lien) est généré pour Facebook et Instagram — hypothèse 2 (0 action supplémentaire).
+- **Dans le périmètre** : après publication d'un événement dans l'onglet Saisie, un bloc de texte prêt à copier (titre, date, lieu) apparaît sous la confirmation, un par réseau (Facebook, Instagram), avec un bouton « copier ».
+- **Hors périmètre** : publication automatique réelle sur les réseaux (pas d'intégration API Facebook/Instagram), gestion de comptes, programmation différée.
+- **Critères d'acceptation** :
+  - Étant donné un événement publié, quand la confirmation s'affiche, alors un texte prêt à copier apparaît pour Facebook et pour Instagram.
+  - Étant donné le texte généré, quand on clique sur « copier », alors il est copié dans le presse-papiers et une confirmation de copie s'affiche.
+  - Étant donné le texte généré, quand on le lit, alors il reprend le titre, la date et le lieu de l'événement saisi.
+- **Hypothèse de l'équipe couverte** : hypothèse 2 — « actions supplémentaires après saisie pour publier sur les réseaux » (cible : 0).
+- **Codage estimé** : 8 minutes.
+- **Fichiers prévus** : fonction de génération du texte par réseau (lib), affichage dans l'onglet Saisie (~3).
+- **Tests unitaires prévus** : 1 à 2, sur la fonction de génération du texte.
+- **Étapes ajoutées à la démo** : vérifier l'apparition du texte prêt à copier après la saisie d'un événement.
+- **Bilan** : _à remplir en fin d'itération._
+
+## À venir (à détailler au fil de l'eau, selon le temps restant après l'itération 4)
+
 5. Appel à agir « Nous soutenir » : bouton « Faire un don » fonctionnel (redirection HelloAsso) et formulaire de contact (bénévolat/mécénat) — hypothèse 3, volet fonctionnel.
 6. Stabilisation finale pour le pitch (dès que le temps restant ne permet plus qu'une itération).

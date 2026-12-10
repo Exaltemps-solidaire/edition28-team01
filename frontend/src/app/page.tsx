@@ -1,3 +1,6 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
 import {
@@ -5,9 +8,16 @@ import {
   formaterDateSortie,
   trierSortiesParDate,
 } from "@/lib/sorties";
+import { lireSorties, suscrireAuxSorties } from "@/lib/sorties-storage";
 
 export default function Home() {
-  const sorties = trierSortiesParDate(SORTIES_EXEMPLE);
+  const sortiesBrutes = useSyncExternalStore(
+    suscrireAuxSorties,
+    lireSorties,
+    () => SORTIES_EXEMPLE,
+  );
+
+  const sorties = trierSortiesParDate(sortiesBrutes);
 
   return (
     <div className={styles.page}>

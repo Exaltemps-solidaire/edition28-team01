@@ -3,6 +3,15 @@ export type Sortie = {
   date: string;
   lieu: string;
   placesDisponibles: number;
+  description?: string;
+};
+
+export type EntreeFormulaireSortie = {
+  titre: string;
+  date: string;
+  lieu: string;
+  placesDisponibles: string;
+  description: string;
 };
 
 export const SORTIES_EXEMPLE: Sortie[] = [
@@ -37,4 +46,20 @@ export function formaterDateSortie(date: string): string {
     month: "short",
     year: "numeric",
   });
+}
+
+export function validerSortie(entree: EntreeFormulaireSortie): string[] {
+  const erreurs: string[] = [];
+  if (!entree.titre.trim()) erreurs.push("Le titre est requis.");
+  if (!entree.date.trim()) erreurs.push("La date est requise.");
+  if (!entree.lieu.trim()) erreurs.push("Le lieu est requis.");
+  const places = Number(entree.placesDisponibles);
+  if (!entree.placesDisponibles.trim() || Number.isNaN(places) || places < 1) {
+    erreurs.push("Le nombre de places doit être un nombre positif.");
+  }
+  return erreurs;
+}
+
+export function ajouterSortie(sorties: Sortie[], nouvelle: Sortie): Sortie[] {
+  return trierSortiesParDate([...sorties, nouvelle]);
 }

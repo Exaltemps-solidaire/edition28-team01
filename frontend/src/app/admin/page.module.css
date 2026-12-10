@@ -32,12 +32,126 @@
   white-space: nowrap;
 }
 
-.placeholder {
+.onglets {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.onglet,
+.ongletActif {
+  flex: 1;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 8px 10px;
+  cursor: pointer;
+  border: 1.5px solid var(--fond-sombre);
+}
+
+.onglet {
+  background: var(--fond);
+  color: var(--fond-sombre);
+}
+
+.ongletActif {
+  background: var(--fond-sombre);
+  color: white;
+}
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sortieItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
   background: var(--fond);
   border: 1.5px solid #e8e0d8;
   border-left: 4px solid var(--orange);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 12px 14px;
+}
+
+.datePill {
+  display: inline-block;
+  background: var(--jaune);
+  color: var(--encre);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.lieu {
+  font-size: 13px;
   color: #6b5a52;
+}
+
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--encre);
+}
+
+.champ input,
+.champ textarea {
+  font-family: inherit;
   font-size: 14px;
+  font-weight: 400;
+  border: 1.5px solid #e8e0d8;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.champ textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+
+.btnPublier {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 20px;
+  padding: 10px;
+  background: var(--rouge);
+  color: white;
+  cursor: pointer;
+}
+
+.confirmation {
+  background: #eaf6ea;
+  border-left: 4px solid #3a8f3a;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2a6b2a;
+}
+
+.erreurs {
+  background: #fbeaea;
+  border-left: 4px solid var(--rouge);
+  border-radius: var(--radius);
+  padding: 10px 12px 10px 28px;
+  font-size: 13px;
+  color: var(--rouge);
 }

@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formaterDateSortie, trierSortiesParDate, type Sortie } from "@/lib/sorties";
+import {
+  ajouterSortie,
+  formaterDateSortie,
+  trierSortiesParDate,
+  validerSortie,
+  type EntreeFormulaireSortie,
+  type Sortie,
+} from "@/lib/sorties";
 
 const sortie = (titre: string, date: string): Sortie => ({
   titre,
@@ -35,5 +42,39 @@ describe("trierSortiesParDate", () => {
 describe("formaterDateSortie", () => {
   it("formate une date ISO en français", () => {
     expect(formaterDateSortie("2026-01-10")).toContain("janv.");
+  });
+});
+
+const formulaireValide: EntreeFormulaireSortie = {
+  titre: "Visite du Parc du Mugel",
+  date: "2026-02-21",
+  lieu: "La Ciotat",
+  placesDisponibles: "8",
+  description: "Promenade en plein air.",
+};
+
+describe("validerSortie", () => {
+  it("n'a aucune erreur quand tous les champs requis sont remplis", () => {
+    expect(validerSortie(formulaireValide)).toEqual([]);
+  });
+
+  it("signale les champs requis manquants", () => {
+    const erreurs = validerSortie({ ...formulaireValide, titre: "", placesDisponibles: "0" });
+    expect(erreurs).toContain("Le titre est requis.");
+    expect(erreurs).toContain("Le nombre de places doit être un nombre positif.");
+  });
+});
+
+describe("ajouterSortie", () => {
+  it("insère la nouvelle sortie triée par date avec les sorties existantes", () => {
+    const existantes = [sortie("Bowling d'Aix-en-Provence", "2026-01-10")];
+    const nouvelle = sortie("Visite du Parc du Mugel", "2026-01-05");
+
+    const miseAJour = ajouterSortie(existantes, nouvelle);
+
+    expect(miseAJour.map((s) => s.titre)).toEqual([
+      "Visite du Parc du Mugel",
+      "Bowling d'Aix-en-Provence",
+    ]);
   });
 });

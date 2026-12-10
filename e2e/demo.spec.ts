@@ -21,7 +21,24 @@ test("Démo : le cas passant", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "Espace admin" })).toBeVisible();
   });
 
+  await test.step("Je saisis un événement et je vois la confirmation", async () => {
+    await page.getByRole("button", { name: "Saisir un événement" }).click();
+    await page.getByLabel("Titre").fill("Visite du Parc du Mugel");
+    await page.getByLabel("Date").fill("2026-03-07");
+    await page.getByLabel("Lieu").fill("La Ciotat");
+    await page.getByLabel("Places disponibles").fill("8");
+    await page.getByLabel("Description").fill("Promenade en plein air.");
+    await page.getByRole("button", { name: "Publier l'événement" }).click();
+    await expect(page.getByText("Événement publié !")).toBeVisible();
+  });
+
+  await test.step("Je reviens sur l'Accueil public et je vois le nouvel événement", async () => {
+    await page.goto("/");
+    await expect(page.getByText("Visite du Parc du Mugel")).toBeVisible();
+  });
+
   await test.step("Je change de rôle et je reviens à l'écran de sélection", async () => {
+    await page.goto("/admin");
     await page.getByRole("button", { name: "Changer de rôle" }).click();
     await expect(page.getByRole("heading", { name: "Qui êtes-vous ?" })).toBeVisible();
   });

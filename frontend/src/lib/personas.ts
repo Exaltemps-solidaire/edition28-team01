@@ -19,3 +19,7 @@ const ROLES_ADMIN: RolePersona[] = ["tresoriere", "fondateur"];
 export function cheminPourRole(role: RolePersona): string {
   return ROLES_ADMIN.includes(role) ? "/admin" : "/";
 }
+
+export function estRoleAdmin(role: RolePersona | null): boolean {
+  return role !== null && ROLES_ADMIN.includes(role);
+}
