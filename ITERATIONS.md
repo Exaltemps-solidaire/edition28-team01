@@ -183,6 +183,50 @@ Probablement hors du temps de ce build (à reconfirmer après l'itération 3, se
     - `frontend/src/app/page.module.css` : media query `min-width: 900px` (conteneur élargi, cartes en rangées) — sert le critère 1.
     - `frontend/src/app/admin/page.module.css` : media query `min-width: 900px` (tableau de bord en rangées, formulaire et blocs de partage contenus) — sert le critère 2.
 
-## À venir (à détailler au fil de l'eau, selon le temps restant après l'itération 5)
+⚠️ **Retour du développeur sur l'itération 5** : le rework desktop ne convient pas en l'état — conteneur pas en pleine page, écran « Qui êtes-vous ? » non couvert, listes pas en grille de 3, pas de flex-wrap responsive. ✂️ Demande scindée en deux itérations : le rework desktop complet (6), puis le nouvel écran « Faire un don » (7), au lieu de tout mélanger.
 
-6. Appel à agir « Nous soutenir » (version simplifiée proposée : bouton « Faire un don » fonctionnel vers HelloAsso uniquement) + stabilisation finale pour le pitch — ⚠️ probablement à fusionner en une seule itération de stabilisation sans ajout fonctionnel, vu la marge restante annoncée au démarrage de l'itération 5.
+**Itération 6 démarrée le 2026-12-10** : temps restant annoncé à ce moment, 25-30 minutes.
+
+## Itération 6 : Le format desktop est cohérent sur l'ensemble des écrans existants
+
+- **Dans le périmètre** : reprise du rework desktop de l'itération 5, étendue aux 3 écrans existants (Accueil, Admin, Qui-êtes-vous) : conteneur en pleine largeur de page (plus de `max-width` arbitraire centré), toutes les listes (sorties, personas, blocs de partage réseaux) en grille de 3 éléments par ligne sur grand écran, via flexbox `flex-wrap: wrap` pour que ça redescende naturellement à 2 puis 1 colonne sur les tailles intermédiaires (responsive, pas un saut brutal).
+- **Hors périmètre** : nouvel écran « Faire un don » (reporté en itération 7), navigation desktop dédiée (menu latéral, etc.).
+- **Critères d'acceptation** :
+  - Étant donné n'importe lequel des 3 écrans ouvert sur un écran large, quand on le consulte, alors le conteneur occupe la pleine largeur de la page (pas de bande centrée à largeur fixe).
+  - Étant donné une liste (sorties, personas, ou blocs de partage), quand l'écran est assez large, alors ses éléments s'affichent en lignes de 3.
+  - Étant donné la même liste, quand on réduit la largeur de la fenêtre, alors les éléments passent à 2 puis 1 par ligne sans se chevaucher (le flex-wrap absorbe les tailles intermédiaires).
+- **Hypothèse de l'équipe couverte** : aucune — qualité de l'expérience, demandée par le développeur.
+- **Codage estimé** : 8 minutes (CSS uniquement, aucune logique métier, donc aucun test Vitest supplémentaire).
+- **Fichiers prévus** : `frontend/src/app/page.module.css`, `frontend/src/app/admin/page.module.css`, `frontend/src/app/qui-etes-vous/page.module.css` (3 — dépasse la règle habituelle de « deux écrans », assumé ici car il s'agit d'une correction directe d'un livrable déjà jugé insuffisant par le développeur, pas d'une fonctionnalité nouvelle).
+- **Tests unitaires prévus** : aucun (changement purement visuel).
+- **Étapes ajoutées à la démo** : aucune.
+- **Bilan** :
+  - **Durée de codage réelle** : moins d'1 minute (budget 8 min, pas de dépassement).
+  - **Critères satisfaits** : les 3 — sur les 3 écrans (Accueil, Admin, Qui-êtes-vous), `.page` passe à `max-width: none` + pleine largeur à ≥900px ; les 4 listes concernées (sorties sur l'Accueil, tableau de bord et blocs de partage sur l'Admin, personas sur Qui-êtes-vous) utilisent `flex-wrap: wrap` avec `flex: 1 1 30%; min-width: 260px`, ce qui donne 3 par ligne sur grand écran et redescend à 2 puis 1 sans chevauchement quand la fenêtre se réduit (le `min-width` empêche les éléments de devenir trop étroits).
+  - **Reporté** : rien de nouveau.
+  - **Bloqué/refusé par le harnais** : rien — `npm test` toujours à 13 tests passants (aucun nouveau, pure CSS), `verifier-deployabilite.sh` sans BORNE, signal PM Lab non bloqué (version 6 enregistrée).
+  - **Démo Playwright (hors DoD)** : aucune étape ajoutée — changement purement visuel.
+  - **Modifications** :
+    - `frontend/src/app/page.module.css` : conteneur pleine largeur, `.sortieCard` en grille de 3 avec wrap — sert les critères 1 et 2.
+    - `frontend/src/app/admin/page.module.css` : conteneur pleine largeur, `.sortieItem` et `.postReseau` en grille de 3 avec wrap — sert les critères 1 et 2.
+    - `frontend/src/app/qui-etes-vous/page.module.css` : conteneur pleine largeur, `.persona` en grille de 3 avec wrap (override du `width: 100%` mobile) — sert les critères 1 et 2.
+
+## Itération 7 : Un visiteur peut faire un don en un clic
+
+- **Dans le périmètre** : bouton « Faire un don » (déjà visible sur l'Accueil depuis l'itération 1, non fonctionnel) devient un lien vers la page de don HelloAsso de l'association.
+- **Hors périmètre** : formulaire de don intégré au site, paiement en ligne géré par l'application elle-même, suivi des dons.
+- **Critères d'acceptation** :
+  - Étant donné l'Accueil, quand on clique sur « Faire un don », alors on est redirigé vers la page de don externe de l'association.
+  - Étant donné ce lien, quand on l'inspecte, alors il s'ouvre dans un nouvel onglet (`target="_blank"`, `rel="noopener"`) pour ne pas perdre le site Phénix.
+- **Hypothèse de l'équipe couverte** : hypothèse 3 — bouton don/contact visible et fonctionnel dès l'accueil.
+- **Codage estimé** : 3 minutes.
+- **Fichiers prévus** : `frontend/src/app/page.tsx` (~1-2).
+- **Tests unitaires prévus** : aucun (lien statique, pas de logique).
+- **Étapes ajoutées à la démo** : clic sur « Faire un don », vérifier la nouvelle fenêtre/l'URL cible.
+- **Bilan** : _à remplir en fin d'itération._
+
+❓ **L'URL HelloAsso réelle de l'association n'est pas dans la passation** (à vérifier dans `passation/cadrage/` avant de coder l'itération 7) — si elle est absente, je poserai un lien placeholder clairement signalé plutôt que d'en inventer un.
+
+## À venir
+
+8. Stabilisation finale pour le pitch (dès que le temps restant ne permet plus qu'une itération).

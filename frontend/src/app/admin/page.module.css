@@ -201,8 +201,9 @@
 
 @media (min-width: 900px) {
   .page {
-    max-width: 900px;
-    padding: 32px 40px;
+    max-width: none;
+    width: 100%;
+    padding: 32px 48px;
   }
 
   .liste {
@@ -211,11 +212,12 @@
   }
 
   .sortieItem {
-    flex: 1 1 280px;
+    flex: 1 1 30%;
+    min-width: 260px;
   }
 
   .formulaire {
-    max-width: 480px;
+    max-width: 560px;
   }
 
   .partage {
@@ -224,6 +226,7 @@
   }
 
   .postReseau {
-    flex: 1 1 280px;
+    flex: 1 1 30%;
+    min-width: 260px;
   }
 }
