@@ -198,3 +198,32 @@
   color: var(--fond-sombre);
   cursor: pointer;
 }
+
+@media (min-width: 900px) {
+  .page {
+    max-width: 900px;
+    padding: 32px 40px;
+  }
+
+  .liste {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sortieItem {
+    flex: 1 1 280px;
+  }
+
+  .formulaire {
+    max-width: 480px;
+  }
+
+  .partage {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .postReseau {
+    flex: 1 1 280px;
+  }
+}

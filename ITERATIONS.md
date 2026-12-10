@@ -158,6 +158,31 @@ Probablement hors du temps de ce build (à reconfirmer après l'itération 3, se
 
 ⚠️ **Replanification proposée (à valider par les cadreurs)** : au démarrage de l'itération 4, le temps restant annoncé était de 30 minutes. Avec 4 minutes de codage réellement consommées, il reste environ 26 minutes — à comparer à une itération 5 complète (codage + ~5 min de publication + 10 min de tour de test ≈ 20-25 min minimum), ce qui ne laisse quasiment aucune marge pour une stabilisation finale distincte. Proposition : fusionner l'itération 5 (dons/contact) avec la stabilisation finale (point 6), en réduisant son périmètre à sa version la plus simple déjà envisagée — un bouton « Faire un don » qui redirige vers HelloAsso (lien `<a>`, pas de formulaire de contact complet) — et consacrer le temps restant après cette dernière itération à vérifier l'ensemble du parcours pour le pitch plutôt qu'à ajouter une fonctionnalité de plus. À confirmer avec le développeur au début de la prochaine itération (nouvelle question sur le temps restant).
 
-## À venir (à détailler au fil de l'eau, selon le temps restant après l'itération 4)
+**Itération 5 démarrée le 2026-12-10** : temps restant annoncé à ce moment, 20 minutes. ⚠️ Marge très courte : publication (~5 min) + tour de test (10 min) ≈ 15 min d'overhead à eux seuls, il ne reste donc que 5 minutes pour coder. Le périmètre ci-dessous est réduit en conséquence (CSS seulement, pas de nouvelle logique). Conséquence pour la suite : après cette itération, il restera probablement trop peu de temps pour une itération 6 (dons/contact) distincte — à confirmer avec les cadreurs, qui devront probablement arbitrer entre la stabiliser pour le pitch sans rien ajouter, ou sacrifier le tour de test de cette itération-ci.
 
-5. Appel à agir « Nous soutenir » (version simplifiée proposée : bouton « Faire un don » fonctionnel vers HelloAsso uniquement) + stabilisation finale pour le pitch — à confirmer en une seule itération ou deux selon le temps restant réel.
+## Itération 5 : L'application reste lisible et agréable sur un écran d'ordinateur, pas seulement sur mobile
+
+- **Dans le périmètre** : ajustements CSS (media query `min-width: 900px`) sur les deux écrans les plus consultés en démo — Accueil public et Espace admin — pour éviter une colonne de 480px étirée sur un grand écran : conteneur plus large, espacements augmentés, cartes de sorties en rangées au lieu d'un empilement vertical.
+- **Hors périmètre** (reporté, écran « Qui êtes-vous ? » non touché — déjà un simple empilement de boutons qui ne casse pas visuellement en large) : refonte complète de la mise en page desktop, nouvelle grille de navigation, menu desktop dédié.
+- **Critères d'acceptation** :
+  - Étant donné l'Accueil ouvert sur un écran ≥ 900px de large, quand on la consulte, alors le contenu utilise une largeur plus confortable qu'une colonne de 480px et les cartes de sorties s'affichent en rangées plutôt qu'empilées.
+  - Étant donné l'Espace admin ouvert sur un écran ≥ 900px de large, quand on le consulte, alors le tableau de bord et le formulaire restent lisibles sans bande étroite étirée sur toute la largeur.
+  - Étant donné un écran mobile (< 900px), quand on consulte les deux mêmes écrans, alors l'affichage existant n'est pas modifié (aucune régression visuelle).
+- **Hypothèse de l'équipe couverte** : aucune directement — qualité générale de l'expérience, demandée par le développeur hors passation.
+- **Codage estimé** : 5 minutes (CSS uniquement, aucune dépendance nouvelle, aucune logique métier nouvelle — donc aucun test Vitest supplémentaire, conformément à « pas de test sur du balisage pur »).
+- **Fichiers prévus** : `frontend/src/app/page.module.css`, `frontend/src/app/admin/page.module.css` (2).
+- **Tests unitaires prévus** : aucun (changement purement visuel, pas de logique métier).
+- **Étapes ajoutées à la démo** : aucune (rien de nouveau à interagir ; la démo existante couvre déjà les mêmes écrans).
+- **Bilan** :
+  - **Durée de codage réelle** : moins d'1 minute (budget 5 min, pas de dépassement).
+  - **Critères satisfaits** : les 3 — à ≥ 900px, l'Accueil passe à un conteneur de 1100px avec les cartes de sorties en rangées (`flex-wrap`) au lieu d'un empilement ; l'Admin passe à 900px avec le tableau de bord en rangées et le formulaire/les blocs de partage contenus (pas étirés sur toute la largeur) ; en dessous de 900px, rien ne change (media query additive, aucune règle mobile retirée).
+  - **Reporté** : l'écran « Qui êtes-vous ? » reste non optimisé pour desktop, comme prévu (son empilement de boutons ne casse pas visuellement en large).
+  - **Bloqué/refusé par le harnais** : rien — `npm test` toujours à 13 tests passants (aucun nouveau, aucune logique métier ajoutée), `verifier-deployabilite.sh` sans BORNE, signal PM Lab non bloqué (version 5 enregistrée).
+  - **Démo Playwright (hors DoD)** : aucune étape ajoutée — changement purement visuel, la démo existante suffit à couvrir les mêmes écrans.
+  - **Modifications** :
+    - `frontend/src/app/page.module.css` : media query `min-width: 900px` (conteneur élargi, cartes en rangées) — sert le critère 1.
+    - `frontend/src/app/admin/page.module.css` : media query `min-width: 900px` (tableau de bord en rangées, formulaire et blocs de partage contenus) — sert le critère 2.
+
+## À venir (à détailler au fil de l'eau, selon le temps restant après l'itération 5)
+
+6. Appel à agir « Nous soutenir » (version simplifiée proposée : bouton « Faire un don » fonctionnel vers HelloAsso uniquement) + stabilisation finale pour le pitch — ⚠️ probablement à fusionner en une seule itération de stabilisation sans ajout fonctionnel, vu la marge restante annoncée au démarrage de l'itération 5.
