@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
 import {
@@ -25,9 +25,19 @@ export default function Home() {
   const sorties = trierSortiesParDate(sortiesBrutes);
   const articles = useSyncExternalStore(suscrireAuxArticles, lireArticles, () => []);
 
+  const [replie, setReplie] = useState(false);
+
+  useEffect(() => {
+    function auScroll() {
+      setReplie(window.scrollY > 40);
+    }
+    window.addEventListener("scroll", auScroll, { passive: true });
+    return () => window.removeEventListener("scroll", auScroll);
+  }, []);
+
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
+      <header className={`${styles.header} ${replie ? styles.headerReplie : ""}`}>
         <img className={styles.logo} src="/logo-phenix.png" alt="Logo de l'association Phénix" />
         <div className={styles.ctaRow}>
           <a
@@ -49,35 +59,39 @@ export default function Home() {
 
       <section className={styles.section}>
         <p className={styles.sectionTitle}>📅 Prochaines sorties</p>
-        {sorties.map((sortie) => (
-          <article key={sortie.titre} className={styles.sortieCard}>
-            <span className={styles.datePill}>{formaterDateSortie(sortie.date)}</span>
-            <h3>{sortie.titre}</h3>
-            <p className={styles.lieu}>📍 {sortie.lieu}</p>
-            <p className={styles.places}>
-              ✅ {sortie.placesDisponibles} places disponibles — contactez-nous pour vous inscrire
-            </p>
-          </article>
-        ))}
+        <div className={styles.cartes}>
+          {sorties.map((sortie) => (
+            <article key={sortie.titre} className={styles.sortieCard}>
+              <span className={styles.datePill}>{formaterDateSortie(sortie.date)}</span>
+              <h3>{sortie.titre}</h3>
+              <p className={styles.lieu}>📍 {sortie.lieu}</p>
+              <p className={styles.places}>
+                ✅ {sortie.placesDisponibles} places disponibles — contactez-nous pour vous inscrire
+              </p>
+            </article>
+          ))}
+        </div>
       </section>
 
       {articles.length > 0 && (
         <section className={styles.section}>
           <p className={styles.sectionTitle}>📰 Articles</p>
-          {articles.map((article) => (
-            <article key={article.id} className={styles.sortieCard}>
-              {article.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  className={styles.articleImage}
-                  src={article.image}
-                  alt={article.titre}
-                />
-              )}
-              <h3>{article.titre}</h3>
-              <p className={styles.lieu}>{article.description}</p>
-            </article>
-          ))}
+          <div className={styles.cartes}>
+            {articles.map((article) => (
+              <article key={article.id} className={styles.sortieCard}>
+                {article.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    className={styles.articleImage}
+                    src={article.image}
+                    alt={article.titre}
+                  />
+                )}
+                <h3>{article.titre}</h3>
+                <p className={styles.lieu}>{article.description}</p>
+              </article>
+            ))}
+          </div>
         </section>
       )}
 

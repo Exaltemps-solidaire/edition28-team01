@@ -291,7 +291,33 @@ Probablement hors du temps de ce build (à reconfirmer après l'itération 3, se
     - `frontend/src/app/page.module.css` : style `.articleImage` ; la grille desktop de `.sortieCard` (itération 6) est réutilisée telle quelle pour les cartes d'articles.
     - `e2e/demo.spec.ts` : 2 étapes (hors DoD).
 
+**Itération 10 démarrée le 2026-12-10** : temps restant annoncé à ce moment, ~20 minutes ou moins.
+
+## Itération 10 : Header plus marqué et titres de sections mis en valeur sur l'Accueil
+
+- ⚠️ **Priorité ajustée, à valider par les cadreurs** : avec ~20 minutes restantes, le temps ne permet plus qu'une seule itération après celle-ci au mieux — probablement plus aucune. J'ai traité cette demande de polish UX comme l'itération de stabilisation finale avant pitch (elle sert directement ce que l'équipe montrera), avant la suite du backlog Articles (modifier/supprimer), qui est moins visible pour un visiteur.
+- **Dans le périmètre** : boutons « Faire un don » / « Nous rejoindre » du header de l'Accueil plus visibles (taille, ombre portée) ; header qui se réduit au défilement (padding, logo et boutons plus compacts) sans disparaître ; titres des sections « Prochaines sorties » et « Articles » sortis du flex des cartes pour s'afficher en bloc au-dessus d'elles, avec une typographie plus marquée.
+- **Hors périmètre** : le header des écrans Admin / Qui-êtes-vous (pas de boutons CTA équivalents, non concernés par la demande).
+- **Critères d'acceptation** :
+  - Étant donné l'Accueil en haut de page, quand on regarde le header, alors les boutons « Faire un don » et « Nous rejoindre » sont visuellement plus marqués (taille, ombre) qu'avant cette itération.
+  - Étant donné l'Accueil, quand on défile au-delà d'un seuil, alors le header et ses boutons se réduisent (padding, taille) sans disparaître ni bloquer la navigation.
+  - Étant donné les sections « Prochaines sorties » et « Articles » en desktop, quand elles s'affichent, alors leur titre occupe sa propre ligne, au-dessus de la grille des cartes.
+- **Hypothèse de l'équipe couverte** : aucune — demande du développeur en cours de build.
+- **Codage estimé** : 8 minutes.
+- **Fichiers prévus** : `frontend/src/app/page.tsx`, `frontend/src/app/page.module.css`.
+- **Tests unitaires prévus** : aucun — changement de présentation pure (CSS + affichage conditionnel d'une classe au scroll), pas de logique métier au sens de la DoD.
+- **Étapes ajoutées à la démo** : aucune — pas de nouveau flux fonctionnel, uniquement du style.
+- **Bilan** :
+  - **Durée de codage réelle** : 1 minute (budget 8 min, pas de dépassement).
+  - **Critères satisfaits** : les 3 — vérifié par le build Next.js (typecheck + export statique) et un déploiement réel ; le seuil de défilement (`window.scrollY > 40`) et la classe `headerReplie` ont été relus visuellement dans le code, pas testés unitairement (changement de présentation, cf. ci-dessus).
+  - **Reporté** : rien de nouveau — le backlog Articles (modifier/supprimer) reste en attente, voir « À venir ».
+  - **Bloqué/refusé par le harnais** : rien — `npm test` toujours à 16 tests passants (aucun test retiré ni requis ici), `verifier-deployabilite.sh` sans BORNE, signal PM Lab non bloqué (version 10 enregistrée).
+  - **Démo Playwright (hors DoD)** : inchangée (pas de nouveau flux), syntaxe revérifiée via `--list`.
+  - **Modifications** :
+    - `frontend/src/app/page.tsx` : état `replie` + écouteur de scroll (`window.scrollY > 40`) appliquant la classe `headerReplie` au header ; extraction des cartes de sorties/articles dans un conteneur `.cartes` séparé du titre de section — sert les 3 critères.
+    - `frontend/src/app/page.module.css` : header en `position: sticky`, boutons CTA agrandis avec ombre portée et variante compacte sous `.headerReplie` ; `.sectionTitle` restylé (taille, séparateur) et sorti du flex de `.cartes` ; grille desktop (`flex-wrap`, 3 par ligne) déplacée de `.section` vers `.cartes` ; `.btnAdmin` repasse par un `max-width` plutôt qu'un `flex` désormais inutile puisque `.section` n'est plus un conteneur flex — sert les 3 critères.
+
 ## À venir
 
-10. Modifier et supprimer un article (CRUD complet demandé par le développeur, reporté faute de temps à l'itération 9).
-11. Stabilisation finale pour le pitch (dès que le temps restant ne permet plus qu'une itération).
+11. Modifier et supprimer un article (CRUD complet demandé par le développeur, reporté faute de temps à l'itération 9).
+12. Stabilisation finale pour le pitch (dès que le temps restant ne permet plus qu'une itération).

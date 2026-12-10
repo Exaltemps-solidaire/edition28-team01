@@ -6,6 +6,9 @@
 }
 
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   background: var(--fond);
   border-bottom: 3px solid var(--jaune);
   padding: 10px 16px;
@@ -14,12 +17,22 @@
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
+  transition: padding 0.2s ease;
+}
+
+.headerReplie {
+  padding: 5px 16px;
 }
 
 .logo {
   height: 36px;
   width: auto;
   object-fit: contain;
+  transition: height 0.2s ease;
+}
+
+.headerReplie .logo {
+  height: 26px;
 }
 
 .ctaRow {
@@ -31,15 +44,17 @@
 .btnRejoindre {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   border: none;
-  border-radius: 20px;
-  padding: 7px 13px;
+  border-radius: 22px;
+  padding: 10px 18px;
   white-space: nowrap;
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: padding 0.2s ease, font-size 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btnDon {
@@ -50,6 +65,13 @@
 .btnRejoindre {
   background: var(--fond-sombre);
   color: white;
+}
+
+.headerReplie .btnDon,
+.headerReplie .btnRejoindre {
+  padding: 6px 12px;
+  font-size: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
 }
 
 .hero {
@@ -79,12 +101,19 @@
 }
 
 .sectionTitle {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--rouge);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--jaune);
+}
+
+.cartes {
+  display: flex;
+  flex-direction: column;
 }
 
 .sortieCard {
@@ -167,7 +196,14 @@
 
   .section {
     padding: 32px 48px 8px;
-    display: flex;
+  }
+
+  .sectionTitle {
+    font-size: 22px;
+  }
+
+  .cartes {
+    flex-direction: row;
     flex-wrap: wrap;
     gap: 20px;
   }
@@ -179,6 +215,6 @@
   }
 
   .btnAdmin {
-    flex: 0 1 320px;
+    max-width: 320px;
   }
 }
