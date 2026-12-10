@@ -259,6 +259,39 @@ Probablement hors du temps de ce build (à reconfirmer après l'itération 3, se
     - `frontend/src/lib/sorties-storage.ts` : mise en cache du dernier JSON brut et de son résultat parsé dans `lireSorties()` — sert les 3 critères.
     - `frontend/src/lib/sorties-storage.test.ts` : 2 tests Vitest (stabilité de référence sans changement, nouvelle référence avec changement réel) — sert le point 2 de la DoD et documente la non-régression.
 
+**Itération 9 démarrée le 2026-12-10** : temps restant annoncé à ce moment, ~20 minutes ou moins.
+
+## Itération 9 : La trésorière publie un article, visible sur l'Accueil
+
+- ⚠️ **Écart signalé au développeur avant codage** : la demande initiale était un CRUD complet (créer/lire/modifier/supprimer) sur une nouvelle entité Article, avec upload d'image, nouvel onglet admin et nouvelle section Accueil. Avec ~20 minutes de temps restant annoncées, l'overhead seul (publication ~5 min + tour de test PM Lab ~10 min) ne laisse quasiment aucune marge de codage pour un tel périmètre. ✂️ Scope réduit à **créer + afficher**, en parité avec ce qui existe déjà pour les événements. Un champ `id` est posé sur chaque article dès maintenant pour qu'une itération ultérieure ajoute modifier/supprimer sans tout refaire.
+- **Dans le périmètre** : un onglet « Articles » dans l'espace admin avec formulaire (titre, description, image optionnelle via `<input type="file">` encodée en base64) et liste des articles publiés ; une nouvelle section « Articles » sur l'Accueil public affichant les articles publiés (titre, description, image).
+- **Hors périmètre** (reporté à une itération ultérieure, une fois le CRUD complet redemandé avec plus de temps) : modification et suppression d'un article ; upload vers un stockage objet réel (l'image reste en base64 dans `localStorage`, comme le reste des données de l'app — limite connue : quota `localStorage` ~5-10 Mo par origine, à ne pas dépasser avec de grandes images).
+- **Critères d'acceptation** :
+  - Étant donné l'onglet Articles rempli (titre + description, image optionnelle) et publié, quand on consulte la liste de l'onglet, alors l'article y apparaît.
+  - Étant donné un article publié, quand on consulte l'Accueil public, alors la section « Articles » affiche son titre, sa description et son image si elle a été fournie.
+  - Étant donné un titre ou une description vide, quand on tente de publier, alors des messages d'erreur empêchent la publication.
+- **Hypothèse de l'équipe couverte** : aucune — demande du développeur en cours de build, hors passation initiale.
+- **Codage estimé** : 8 minutes.
+- **Fichiers prévus** : `frontend/src/lib/articles.ts`, `frontend/src/lib/articles-storage.ts`, `frontend/src/app/admin/page.tsx`, `frontend/src/app/admin/page.module.css`, `frontend/src/app/page.tsx`, `frontend/src/app/page.module.css`.
+- **Tests unitaires prévus** : 3, sur `validerArticle` (titre/description requis) et `ajouterArticle` (insertion en tête de liste).
+- **Étapes ajoutées à la démo** : publication d'un article depuis l'onglet Articles, puis vérification de sa présence sur l'Accueil.
+- **Bilan** :
+  - **Durée de codage réelle** : 4 minutes (budget 8 min, pas de dépassement).
+  - **Critères satisfaits** : les 3 — vérifié par `npm test` (16 tests passants, 3 nouveaux sur `articles.ts`), par le build Next.js (typecheck + export statique) et par un déploiement réel.
+  - **Reporté** : modifier et supprimer un article (voir ⚠️ ci-dessus) ; stockage réel des images hors `localStorage`.
+  - **Bloqué/refusé par le harnais** : rien — `verifier-deployabilite.sh` sans BORNE, signal PM Lab non bloqué (version 9 enregistrée).
+  - **Démo Playwright (hors DoD)** : 2 étapes ajoutées (publication d'un article, vérification sur l'Accueil) ; exécution toujours bloquée par `libnspr4.so` (connu depuis l'itération 1, non résolu), syntaxe vérifiée via `--list`.
+  - **Modifications** :
+    - `frontend/src/lib/articles.ts` : type `Article` (avec `id` pour les itérations futures), validation et insertion — sert les 3 critères.
+    - `frontend/src/lib/articles-storage.ts` : lecture/écriture `localStorage`, avec le même cache de référence que `sorties-storage.ts` (évite de reproduire le bug de l'itération 8) — sert le critère 1 et 2.
+    - `frontend/src/lib/articles.test.ts` : 3 tests Vitest sur `validerArticle` et `ajouterArticle` — sert le point 2 de la DoD.
+    - `frontend/src/app/admin/page.tsx` : nouvel onglet Articles (formulaire + liste) — sert le critère 1 et 3.
+    - `frontend/src/app/admin/page.module.css` : styles `.articleItem` / `.imageApercu`, intégrés à la grille desktop existante — pas de nouveau critère, cohérence visuelle avec l'itération 6.
+    - `frontend/src/app/page.tsx` : nouvelle section « Articles » sur l'Accueil, affichée seulement si des articles existent — sert le critère 2.
+    - `frontend/src/app/page.module.css` : style `.articleImage` ; la grille desktop de `.sortieCard` (itération 6) est réutilisée telle quelle pour les cartes d'articles.
+    - `e2e/demo.spec.ts` : 2 étapes (hors DoD).
+
 ## À venir
 
-9. Stabilisation finale pour le pitch (dès que le temps restant ne permet plus qu'une itération).
+10. Modifier et supprimer un article (CRUD complet demandé par le développeur, reporté faute de temps à l'itération 9).
+11. Stabilisation finale pour le pitch (dès que le temps restant ne permet plus qu'une itération).

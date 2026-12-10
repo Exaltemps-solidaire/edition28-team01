@@ -120,6 +120,13 @@
   color: #6b5a52;
 }
 
+.articleImage {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
 .places {
   margin-top: 8px;
   font-size: 13px;

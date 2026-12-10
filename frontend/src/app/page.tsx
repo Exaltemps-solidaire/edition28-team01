@@ -9,6 +9,7 @@ import {
   trierSortiesParDate,
 } from "@/lib/sorties";
 import { lireSorties, suscrireAuxSorties } from "@/lib/sorties-storage";
+import { lireArticles, suscrireAuxArticles } from "@/lib/articles-storage";
 
 // Placeholder : aucune URL HelloAsso réelle n'est fournie dans la passation.
 // À remplacer par la page de don réelle de l'association Phénix dès qu'elle est connue.
@@ -22,6 +23,7 @@ export default function Home() {
   );
 
   const sorties = trierSortiesParDate(sortiesBrutes);
+  const articles = useSyncExternalStore(suscrireAuxArticles, lireArticles, () => []);
 
   return (
     <div className={styles.page}>
@@ -58,6 +60,26 @@ export default function Home() {
           </article>
         ))}
       </section>
+
+      {articles.length > 0 && (
+        <section className={styles.section}>
+          <p className={styles.sectionTitle}>📰 Articles</p>
+          {articles.map((article) => (
+            <article key={article.id} className={styles.sortieCard}>
+              {article.image && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  className={styles.articleImage}
+                  src={article.image}
+                  alt={article.titre}
+                />
+              )}
+              <h3>{article.titre}</h3>
+              <p className={styles.lieu}>{article.description}</p>
+            </article>
+          ))}
+        </section>
+      )}
 
       <section className={styles.section}>
         <Link href="/qui-etes-vous" className={styles.btnAdmin}>

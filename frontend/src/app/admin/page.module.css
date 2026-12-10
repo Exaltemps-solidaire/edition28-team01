@@ -199,6 +199,24 @@
   cursor: pointer;
 }
 
+.articleItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  background: var(--fond);
+  border: 1.5px solid #e8e0d8;
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.imageApercu {
+  max-width: 140px;
+  border-radius: 8px;
+  margin-top: 4px;
+}
+
 @media (min-width: 900px) {
   .page {
     max-width: none;
@@ -226,6 +244,11 @@
   }
 
   .postReseau {
+    flex: 1 1 30%;
+    min-width: 260px;
+  }
+
+  .articleItem {
     flex: 1 1 30%;
     min-width: 260px;
   }

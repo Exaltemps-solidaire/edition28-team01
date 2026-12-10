@@ -50,6 +50,20 @@ test("Démo : le cas passant", async ({ page }) => {
     await expect(page.getByText("Visite du Parc du Mugel")).toBeVisible();
   });
 
+  await test.step("Je publie un article depuis l'onglet Articles", async () => {
+    await page.goto("/admin");
+    await page.getByRole("button", { name: "Articles" }).click();
+    await page.getByLabel("Titre").fill("Nouvelle convention avec la mairie");
+    await page.getByLabel("Description").fill("Un partenariat pour plus de créneaux sportifs.");
+    await page.getByRole("button", { name: "Publier l'article" }).click();
+    await expect(page.getByText("Article publié !")).toBeVisible();
+  });
+
+  await test.step("Je reviens sur l'Accueil public et je vois l'article publié", async () => {
+    await page.goto("/");
+    await expect(page.getByText("Nouvelle convention avec la mairie")).toBeVisible();
+  });
+
   await test.step("Je change de rôle et je reviens à l'écran de sélection", async () => {
     await page.goto("/admin");
     await page.getByRole("button", { name: "Changer de rôle" }).click();

@@ -15,6 +15,17 @@ import {
 } from "@/lib/sorties";
 import { enregistrerSorties, lireSorties, suscrireAuxSorties } from "@/lib/sorties-storage";
 import { genererPostReseau, type Reseau } from "@/lib/partage-reseaux";
+import {
+  ajouterArticle,
+  validerArticle,
+  type Article,
+  type EntreeFormulaireArticle,
+} from "@/lib/articles";
+import {
+  enregistrerArticles,
+  lireArticles,
+  suscrireAuxArticles,
+} from "@/lib/articles-storage";
 
 const FORMULAIRE_VIDE: EntreeFormulaireSortie = {
   titre: "",
@@ -22,6 +33,12 @@ const FORMULAIRE_VIDE: EntreeFormulaireSortie = {
   lieu: "",
   placesDisponibles: "",
   description: "",
+};
+
+const FORMULAIRE_ARTICLE_VIDE: EntreeFormulaireArticle = {
+  titre: "",
+  description: "",
+  image: "",
 };
 
 function sansAbonnement() {
@@ -32,13 +49,18 @@ export default function Admin() {
   const router = useRouter();
   const role = useSyncExternalStore(sansAbonnement, lireRole, () => null);
   const sorties = useSyncExternalStore(suscrireAuxSorties, lireSorties, () => []);
+  const articles = useSyncExternalStore(suscrireAuxArticles, lireArticles, () => []);
 
-  const [onglet, setOnglet] = useState<"tableau" | "saisie">("tableau");
+  const [onglet, setOnglet] = useState<"tableau" | "saisie" | "articles">("tableau");
   const [formulaire, setFormulaire] = useState(FORMULAIRE_VIDE);
   const [erreurs, setErreurs] = useState<string[]>([]);
   const [confirmation, setConfirmation] = useState(false);
   const [derniereSortie, setDerniereSortie] = useState<Sortie | null>(null);
   const [copie, setCopie] = useState<Reseau | null>(null);
+
+  const [formulaireArticle, setFormulaireArticle] = useState(FORMULAIRE_ARTICLE_VIDE);
+  const [erreursArticle, setErreursArticle] = useState<string[]>([]);
+  const [confirmationArticle, setConfirmationArticle] = useState(false);
 
   useEffect(() => {
     if (!estRoleAdmin(role)) {
@@ -84,6 +106,35 @@ export default function Admin() {
     setCopie(reseau);
   }
 
+  function choisirImage(fichier: File | undefined) {
+    if (!fichier) return;
+    const lecteur = new FileReader();
+    lecteur.onload = () => {
+      setFormulaireArticle((f) => ({ ...f, image: lecteur.result as string }));
+    };
+    lecteur.readAsDataURL(fichier);
+  }
+
+  function soumettreArticle(evenement: FormEvent) {
+    evenement.preventDefault();
+    const validations = validerArticle(formulaireArticle);
+    if (validations.length > 0) {
+      setErreursArticle(validations);
+      setConfirmationArticle(false);
+      return;
+    }
+    const nouvel: Article = {
+      id: `${Date.now()}`,
+      titre: formulaireArticle.titre,
+      description: formulaireArticle.description,
+      image: formulaireArticle.image || undefined,
+    };
+    enregistrerArticles(ajouterArticle(articles, nouvel));
+    setErreursArticle([]);
+    setConfirmationArticle(true);
+    setFormulaireArticle(FORMULAIRE_ARTICLE_VIDE);
+  }
+
   return (
     <div className={styles.page}>
       <div className={styles.header}>
@@ -105,6 +156,12 @@ export default function Admin() {
           onClick={() => setOnglet("saisie")}
         >
           ➕ Saisir un événement
+        </button>
+        <button
+          className={onglet === "articles" ? styles.ongletActif : styles.onglet}
+          onClick={() => setOnglet("articles")}
+        >
+          📰 Articles
         </button>
       </div>
 
@@ -199,6 +256,79 @@ export default function Admin() {
             Publier l&apos;événement
           </button>
         </form>
+      )}
+
+      {onglet === "articles" && (
+        <>
+          <form className={styles.formulaire} onSubmit={soumettreArticle}>
+            {confirmationArticle && (
+              <p className={styles.confirmation}>
+                ✅ Article publié ! Il est visible sur l&apos;Accueil.
+              </p>
+            )}
+            {erreursArticle.length > 0 && (
+              <ul className={styles.erreurs}>
+                {erreursArticle.map((erreur) => (
+                  <li key={erreur}>{erreur}</li>
+                ))}
+              </ul>
+            )}
+            <label className={styles.champ}>
+              Titre
+              <input
+                value={formulaireArticle.titre}
+                onChange={(e) =>
+                  setFormulaireArticle({ ...formulaireArticle, titre: e.target.value })
+                }
+              />
+            </label>
+            <label className={styles.champ}>
+              Description
+              <textarea
+                value={formulaireArticle.description}
+                onChange={(e) =>
+                  setFormulaireArticle({ ...formulaireArticle, description: e.target.value })
+                }
+              />
+            </label>
+            <label className={styles.champ}>
+              Image
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => choisirImage(e.target.files?.[0])}
+              />
+            </label>
+            {formulaireArticle.image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                className={styles.imageApercu}
+                src={formulaireArticle.image}
+                alt="Aperçu de l'image de l'article"
+              />
+            )}
+            <button type="submit" className={styles.btnPublier}>
+              Publier l&apos;article
+            </button>
+          </form>
+
+          <div className={styles.liste}>
+            {articles.map((article) => (
+              <article key={article.id} className={styles.articleItem}>
+                {article.image && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    className={styles.imageApercu}
+                    src={article.image}
+                    alt={article.titre}
+                  />
+                )}
+                <strong>{article.titre}</strong>
+                <span className={styles.lieu}>{article.description}</span>
+              </article>
+            ))}
+          </div>
+        </>
       )}
     </div>
   );
