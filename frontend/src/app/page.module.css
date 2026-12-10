@@ -126,3 +126,16 @@
   font-weight: 700;
   color: var(--rouge);
 }
+
+.btnAdmin {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1.5px solid var(--fond-sombre);
+  border-radius: 20px;
+  padding: 10px;
+  color: var(--fond-sombre);
+  text-decoration: none;
+  margin-bottom: 20px;
+}

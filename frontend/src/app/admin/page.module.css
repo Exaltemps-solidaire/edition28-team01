@@ -1,0 +1,43 @@
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--fond);
+  padding: 28px 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.titre {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--encre);
+}
+
+.btnChanger {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  border-radius: 20px;
+  padding: 7px 13px;
+  background: var(--fond-sombre);
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.placeholder {
+  background: var(--fond);
+  border: 1.5px solid #e8e0d8;
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 16px;
+  color: #6b5a52;
+  font-size: 14px;
+}

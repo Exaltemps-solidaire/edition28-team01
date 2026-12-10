@@ -4,6 +4,8 @@
 
 **Itération 1 démarrée le 2026-12-10** : temps restant annoncé à ce moment, 60 minutes.
 
+**Itération 2 démarrée le 2026-12-10** : temps restant annoncé à ce moment, 50 minutes.
+
 - **Source du plan** : proposé par l'agent — aucun plan d'itérations de l'équipe trouvé dans la passation (pas de `cadrage/*iteration*`, pas de clé `iterations` dans `passation.json`).
 - **Temps restant annoncé** : 90 minutes (demandé le 2026-12-10, au début de la planification).
 - **Durée d'un tour de test PM Lab** : 10 minutes (valeur par défaut — le développeur ne la connaît pas).
@@ -77,7 +79,20 @@ Probablement hors du temps de ce build (à reconfirmer après l'itération 3, se
 - **Fichiers prévus** : page « Qui êtes-vous ? », données des personas, état du rôle choisi, lien depuis le layout (~4).
 - **Tests unitaires prévus** : 1, sur la fonction qui détermine la redirection selon le rôle choisi.
 - **Étapes ajoutées à la démo** : choisir le persona trésorière, vérifier la redirection vers l'admin.
-- **Bilan** : _à remplir en fin d'itération._
+- **Bilan** :
+  - **Durée de codage réelle** : 2 minutes (budget 10 min, pas de dépassement, pas d'alarme déclenchée).
+  - **Critères satisfaits** : les 3 — la liste des 5 personas d'exemple s'affiche sur « Qui êtes-vous ? » ; le choix d'un persona redirige vers `/admin` (trésorière, fondateur) ou `/` (mécène, bénévole, visiteur) ; le bouton « Changer de rôle » sur l'espace admin ramène à l'écran de sélection.
+  - **Reporté** : le contenu réel de l'espace admin (tableau de bord + saisie) et la garde d'accès par rôle (visite directe de `/admin` sans être passé par la sélection) restent prévus pour l'itération 3, comme planifié.
+  - **Bloqué/refusé par le harnais** : rien — 6 tests Vitest passants (3 nouveaux sur `cheminPourRole` et les personas), `verifier-deployabilite.sh` sans BORNE, signal PM Lab non bloqué.
+  - **Démo Playwright (hors DoD)** : étapes ajoutées à `e2e/demo.spec.ts` (choix du persona trésorière, changement de rôle) et vérifiées avec `--list` (spec valide, test bien détecté) ; non exécutée en conditions réelles, même blocage système que l'itération 1 (`libnspr4.so` manquante pour Chromium headless) — signalé, ne bloque pas la publication.
+  - **Modifications** :
+    - `frontend/src/lib/personas.ts` : type `RolePersona`, liste des 5 personas d'exemple, `cheminPourRole` — sert les critères 1 et 2.
+    - `frontend/src/lib/personas.test.ts` : 3 tests Vitest sur `cheminPourRole` et l'unicité des rôles — sert le point 2 de la DoD.
+    - `frontend/src/lib/session-role.ts` : lecture/écriture/effacement du rôle choisi en `localStorage` — sert les critères 2 et 3.
+    - `frontend/src/app/qui-etes-vous/page.tsx` (+ `page.module.css`) : écran de sélection de persona — sert le critère 1.
+    - `frontend/src/app/admin/page.tsx` (+ `page.module.css`) : espace admin minimal avec bouton « Changer de rôle » — sert les critères 2 et 3.
+    - `frontend/src/app/page.tsx` (+ `page.module.css`) : lien « Accéder à l'espace admin » ajouté en bas de l'Accueil, point d'entrée vers la sélection de persona — sert le critère 1 (accessibilité de l'écran).
+    - `e2e/demo.spec.ts` : étapes de démo pour la sélection de persona et le changement de rôle (hors DoD).
 
 ## Itération 3 : La trésorière saisit un événement une fois, il apparaît sur le site public
 

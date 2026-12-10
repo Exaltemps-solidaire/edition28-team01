@@ -1,0 +1,53 @@
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--fond);
+  padding: 28px 16px;
+}
+
+.titre {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--encre);
+  margin-bottom: 4px;
+}
+
+.sousTitre {
+  font-size: 14px;
+  color: #6b5a52;
+  margin-bottom: 20px;
+}
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.persona {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  background: var(--fond);
+  border: 1.5px solid #e8e0d8;
+  border-left: 4px solid var(--orange);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.persona strong {
+  font-size: 15px;
+  color: var(--encre);
+}
+
+.persona span {
+  font-size: 13px;
+  color: var(--rouge);
+  font-weight: 700;
+}

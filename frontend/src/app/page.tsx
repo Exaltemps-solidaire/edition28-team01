@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "./page.module.css";
 import {
   SORTIES_EXEMPLE,
@@ -35,6 +36,12 @@ export default function Home() {
             </p>
           </article>
         ))}
+      </section>
+
+      <section className={styles.section}>
+        <Link href="/qui-etes-vous" className={styles.btnAdmin}>
+          🔧 Accéder à l&apos;espace admin
+        </Link>
       </section>
     </div>
   );
