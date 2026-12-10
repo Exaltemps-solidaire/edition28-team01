@@ -223,9 +223,16 @@ Probablement hors du temps de ce build (à reconfirmer après l'itération 3, se
 - **Fichiers prévus** : `frontend/src/app/page.tsx` (~1-2).
 - **Tests unitaires prévus** : aucun (lien statique, pas de logique).
 - **Étapes ajoutées à la démo** : clic sur « Faire un don », vérifier la nouvelle fenêtre/l'URL cible.
-- **Bilan** : _à remplir en fin d'itération._
-
-❓ **L'URL HelloAsso réelle de l'association n'est pas dans la passation** (à vérifier dans `passation/cadrage/` avant de coder l'itération 7) — si elle est absente, je poserai un lien placeholder clairement signalé plutôt que d'en inventer un.
+- **Bilan** :
+  - **Durée de codage réelle** : moins d'1 minute (budget 3 min, pas de dépassement).
+  - **Critères satisfaits** : les 2 — le bouton « Faire un don » de l'Accueil est désormais un lien (`<a>`) qui ouvre `https://www.helloasso.com/` dans un nouvel onglet (`target="_blank" rel="noopener"`), sans perdre le site Phénix.
+  - **❓ Point non résolu, à trancher par les cadreurs** : la passation (`cadrage/3-solution.md`, `prototype/index.html`) mentionne une redirection vers « leur HelloAsso » sans jamais donner l'URL réelle de la page de don de l'association. J'ai posé un placeholder clairement commenté (`URL_DON_HELLOASSO` dans `page.tsx`, pointant vers la page d'accueil générique de HelloAsso) plutôt que d'inventer une URL vraisemblable mais fausse. **À remplacer avant le pitch ou la mise en production réelle** par la page de don propre à Phénix.
+  - **Reporté** : rien.
+  - **Bloqué/refusé par le harnais** : rien — `npm test` toujours à 13 tests passants (lien statique, pas de logique nouvelle), `verifier-deployabilite.sh` sans BORNE, signal PM Lab non bloqué (version 7 enregistrée).
+  - **Démo Playwright (hors DoD)** : étape ajoutée (le bouton est un lien, vérification de son `href`) et vérifiée avec `--list` ; non exécutée en conditions réelles, même blocage système que les itérations précédentes (`libnspr4.so` manquante pour Chromium headless).
+  - **Modifications** :
+    - `frontend/src/app/page.tsx` : bouton « Faire un don » transformé en lien vers HelloAsso (placeholder signalé), ouverture en nouvel onglet — sert les 2 critères.
+    - `e2e/demo.spec.ts` : étapes de démo pour le lien de don (hors DoD).
 
 ## À venir
 

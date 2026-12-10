@@ -10,6 +10,10 @@ import {
 } from "@/lib/sorties";
 import { lireSorties, suscrireAuxSorties } from "@/lib/sorties-storage";
 
+// Placeholder : aucune URL HelloAsso réelle n'est fournie dans la passation.
+// À remplacer par la page de don réelle de l'association Phénix dès qu'elle est connue.
+const URL_DON_HELLOASSO = "https://www.helloasso.com/";
+
 export default function Home() {
   const sortiesBrutes = useSyncExternalStore(
     suscrireAuxSorties,
@@ -24,7 +28,14 @@ export default function Home() {
       <header className={styles.header}>
         <img className={styles.logo} src="/logo-phenix.png" alt="Logo de l'association Phénix" />
         <div className={styles.ctaRow}>
-          <button className={styles.btnDon}>❤️ Faire un don</button>
+          <a
+            className={styles.btnDon}
+            href={URL_DON_HELLOASSO}
+            target="_blank"
+            rel="noopener"
+          >
+            ❤️ Faire un don
+          </a>
           <button className={styles.btnRejoindre}>🤝 Nous rejoindre</button>
         </div>
       </header>

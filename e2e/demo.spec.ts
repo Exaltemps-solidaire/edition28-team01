@@ -9,9 +9,16 @@ test("Démo : le cas passant", async ({ page }) => {
 
   await test.step("Je vois l'Accueil Phénix avec le planning et les boutons d'appel à agir", async () => {
     await expect(page.getByRole("heading", { name: "Sport et loisirs adaptés" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Faire un don" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Faire un don" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Nous rejoindre" })).toBeVisible();
     await expect(page.getByText("Bowling d'Aix-en-Provence")).toBeVisible();
+  });
+
+  await test.step("Je vérifie que le bouton « Faire un don » pointe vers HelloAsso", async () => {
+    await expect(page.getByRole("link", { name: "Faire un don" })).toHaveAttribute(
+      "href",
+      "https://www.helloasso.com/",
+    );
   });
 
   await test.step("Je choisis le persona trésorière et j'atterris sur l'espace admin", async () => {
