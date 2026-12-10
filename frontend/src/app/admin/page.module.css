@@ -155,3 +155,46 @@
   font-size: 13px;
   color: var(--rouge);
 }
+
+.partage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.postReseau {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--fond);
+  border: 1.5px solid #e8e0d8;
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.postReseauTitre {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--encre);
+}
+
+.postTexte {
+  font-family: inherit;
+  font-size: 13px;
+  white-space: pre-wrap;
+  color: #6b5a52;
+  margin: 0;
+}
+
+.btnCopier {
+  align-self: flex-start;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1.5px solid var(--fond-sombre);
+  border-radius: 20px;
+  padding: 6px 12px;
+  background: var(--fond);
+  color: var(--fond-sombre);
+  cursor: pointer;
+}

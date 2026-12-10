@@ -8,6 +8,8 @@
 
 **Itération 3 démarrée le 2026-12-10** : temps restant annoncé à ce moment, 40 minutes.
 
+**Itération 4 démarrée le 2026-12-10** : temps restant annoncé à ce moment, 30 minutes.
+
 - **Source du plan** : proposé par l'agent — aucun plan d'itérations de l'équipe trouvé dans la passation (pas de `cadrage/*iteration*`, pas de clé `iterations` dans `passation.json`).
 - **Temps restant annoncé** : 90 minutes (demandé le 2026-12-10, au début de la planification).
 - **Durée d'un tour de test PM Lab** : 10 minutes (valeur par défaut — le développeur ne la connaît pas).
@@ -142,9 +144,20 @@ Probablement hors du temps de ce build (à reconfirmer après l'itération 3, se
 - **Fichiers prévus** : fonction de génération du texte par réseau (lib), affichage dans l'onglet Saisie (~3).
 - **Tests unitaires prévus** : 1 à 2, sur la fonction de génération du texte.
 - **Étapes ajoutées à la démo** : vérifier l'apparition du texte prêt à copier après la saisie d'un événement.
-- **Bilan** : _à remplir en fin d'itération._
+- **Bilan** :
+  - **Durée de codage réelle** : 4 minutes (budget 8 min annoncé, pas de dépassement, pas d'alarme déclenchée).
+  - **Critères satisfaits** : les 3 — après publication, un bloc de texte prêt à copier apparaît pour Facebook et pour Instagram sous la confirmation ; un clic sur « 📋 Copier » copie le texte via l'API Clipboard et affiche « ✅ Copié ! » ; le texte reprend le titre, la date formatée en français et le lieu de l'événement saisi (Instagram ajoute des hashtags, Facebook non).
+  - **Reporté** : rien de nouveau.
+  - **Bloqué/refusé par le harnais** : rien — 13 tests Vitest passants (2 nouveaux sur `genererPostReseau`), `verifier-deployabilite.sh` sans BORNE, signal PM Lab non bloqué (version 4 enregistrée).
+  - **Démo Playwright (hors DoD)** : étape ajoutée (apparition du post et clic sur « Copier ») et vérifiée avec `--list` ; non exécutée en conditions réelles, même blocage système que les itérations précédentes (`libnspr4.so` manquante pour Chromium headless) — signalé, ne bloque pas la publication.
+  - **Modifications** :
+    - `frontend/src/lib/partage-reseaux.ts` : `genererPostReseau` (texte Facebook/Instagram à partir d'une sortie) — sert les critères 1 et 3.
+    - `frontend/src/lib/partage-reseaux.test.ts` : 2 tests Vitest sur le contenu du texte généré et la différence Facebook/Instagram — sert le point 2 de la DoD.
+    - `frontend/src/app/admin/page.tsx` (+ `page.module.css`) : affichage du bloc de post par réseau sous la confirmation, bouton « copier » avec confirmation de copie (état `derniereSortie`/`copie`) — sert les critères 1 et 2.
+    - `e2e/demo.spec.ts` : étape de démo pour le post prêt à copier (hors DoD).
+
+⚠️ **Replanification proposée (à valider par les cadreurs)** : au démarrage de l'itération 4, le temps restant annoncé était de 30 minutes. Avec 4 minutes de codage réellement consommées, il reste environ 26 minutes — à comparer à une itération 5 complète (codage + ~5 min de publication + 10 min de tour de test ≈ 20-25 min minimum), ce qui ne laisse quasiment aucune marge pour une stabilisation finale distincte. Proposition : fusionner l'itération 5 (dons/contact) avec la stabilisation finale (point 6), en réduisant son périmètre à sa version la plus simple déjà envisagée — un bouton « Faire un don » qui redirige vers HelloAsso (lien `<a>`, pas de formulaire de contact complet) — et consacrer le temps restant après cette dernière itération à vérifier l'ensemble du parcours pour le pitch plutôt qu'à ajouter une fonctionnalité de plus. À confirmer avec le développeur au début de la prochaine itération (nouvelle question sur le temps restant).
 
 ## À venir (à détailler au fil de l'eau, selon le temps restant après l'itération 4)
 
-5. Appel à agir « Nous soutenir » : bouton « Faire un don » fonctionnel (redirection HelloAsso) et formulaire de contact (bénévolat/mécénat) — hypothèse 3, volet fonctionnel.
-6. Stabilisation finale pour le pitch (dès que le temps restant ne permet plus qu'une itération).
+5. Appel à agir « Nous soutenir » (version simplifiée proposée : bouton « Faire un don » fonctionnel vers HelloAsso uniquement) + stabilisation finale pour le pitch — à confirmer en une seule itération ou deux selon le temps restant réel.

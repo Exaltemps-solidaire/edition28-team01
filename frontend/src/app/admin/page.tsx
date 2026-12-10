@@ -14,6 +14,7 @@ import {
   type Sortie,
 } from "@/lib/sorties";
 import { enregistrerSorties, lireSorties, suscrireAuxSorties } from "@/lib/sorties-storage";
+import { genererPostReseau, type Reseau } from "@/lib/partage-reseaux";
 
 const FORMULAIRE_VIDE: EntreeFormulaireSortie = {
   titre: "",
@@ -36,6 +37,8 @@ export default function Admin() {
   const [formulaire, setFormulaire] = useState(FORMULAIRE_VIDE);
   const [erreurs, setErreurs] = useState<string[]>([]);
   const [confirmation, setConfirmation] = useState(false);
+  const [derniereSortie, setDerniereSortie] = useState<Sortie | null>(null);
+  const [copie, setCopie] = useState<Reseau | null>(null);
 
   useEffect(() => {
     if (!estRoleAdmin(role)) {
@@ -70,7 +73,15 @@ export default function Admin() {
     enregistrerSorties(ajouterSortie(sorties, nouvelle));
     setErreurs([]);
     setConfirmation(true);
+    setDerniereSortie(nouvelle);
+    setCopie(null);
     setFormulaire(FORMULAIRE_VIDE);
+  }
+
+  async function copierPost(reseau: Reseau) {
+    if (!derniereSortie) return;
+    await navigator.clipboard.writeText(genererPostReseau(derniereSortie, reseau));
+    setCopie(reseau);
   }
 
   return (
@@ -115,6 +126,27 @@ export default function Admin() {
             <p className={styles.confirmation}>
               ✅ Événement publié ! Il est visible sur l&apos;Accueil.
             </p>
+          )}
+          {confirmation && derniereSortie && (
+            <div className={styles.partage}>
+              {(["facebook", "instagram"] as const).map((reseau) => (
+                <div key={reseau} className={styles.postReseau}>
+                  <p className={styles.postReseauTitre}>
+                    {reseau === "facebook" ? "Facebook" : "Instagram"}
+                  </p>
+                  <pre className={styles.postTexte}>
+                    {genererPostReseau(derniereSortie, reseau)}
+                  </pre>
+                  <button
+                    type="button"
+                    className={styles.btnCopier}
+                    onClick={() => copierPost(reseau)}
+                  >
+                    {copie === reseau ? "✅ Copié !" : "📋 Copier"}
+                  </button>
+                </div>
+              ))}
+            </div>
           )}
           {erreurs.length > 0 && (
             <ul className={styles.erreurs}>

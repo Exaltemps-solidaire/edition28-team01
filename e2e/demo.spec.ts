@@ -32,6 +32,12 @@ test("Démo : le cas passant", async ({ page }) => {
     await expect(page.getByText("Événement publié !")).toBeVisible();
   });
 
+  await test.step("Je vois le post prêt à copier pour les réseaux sociaux", async () => {
+    await expect(page.getByText("Visite du Parc du Mugel", { exact: false }).last()).toBeVisible();
+    await page.getByRole("button", { name: "Copier" }).first().click();
+    await expect(page.getByRole("button", { name: "Copié !" }).first()).toBeVisible();
+  });
+
   await test.step("Je reviens sur l'Accueil public et je vois le nouvel événement", async () => {
     await page.goto("/");
     await expect(page.getByText("Visite du Parc du Mugel")).toBeVisible();
